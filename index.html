@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfólio - João Felipe</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+  <style>
+    /* Variáveis de cores para modo claro */
+    :root {
+      --bg-color: #f0f0f5;
+      --text-color: #222;
+      --primary-color: #ff6f61;
+      --secondary-color: #3a3756;
+      --badge-bg: #e0e0e0;
+      --badge-color: var(--primary-color);
+      --card-bg: #fff;
+      --card-shadow: rgba(255, 111, 97, 0.3);
+      --btn-border: var(--primary-color);
+      --btn-text: var(--primary-color);
+      --btn-hover-bg: var(--primary-color);
+      --btn-hover-text: #fff;
+      --footer-bg: #ddd;
+      --footer-text: #555;
+      --header-bg: #fff;
+      --header-border: var(--primary-color);
+    }
+
+    /* Variáveis para modo alto contraste (dark mode) */
+    body.alto-contraste {
+      --bg-color: #121212;
+      --text-color: #0ff;
+      --primary-color: #0ff;
+      --secondary-color: #003333;
+      --badge-bg: #003333;
+      --badge-color: #0ff;
+      --card-bg: #001f1f;
+      --card-shadow: rgba(0, 255, 255, 0.5);
+      --btn-border: #0ff;
+      --btn-text: #0ff;
+      --btn-hover-bg: #0ff;
+      --btn-hover-text: #000;
+      --footer-bg: #001f1f;
+      --footer-text: #0ff;
+      --header-bg: #001f1f;
+      --header-border: #0ff;
+    }
+
+    /* Reset e base */
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      padding-top: 80px;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    a {
+      color: var(--primary-color);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover {
+      color: var(--btn-hover-bg);
+      text-decoration: underline;
+    }
+
+    /* Barra superior */
+    .barra-topo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: var(--header-bg);
+      padding: 14px 25px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 15px;
+      z-index: 1200;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      border-bottom: 2px solid var(--header-border);
+      transition: background-color 0.4s ease, border-color 0.4s ease;
+    }
+
+    .barra-topo button {
+      background: transparent;
+      border: 2px solid var(--btn-border);
+      color: var(--btn-text);
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .barra-topo button:hover {
+      background: var(--btn-hover-bg);
+      color: var(--btn-hover-text);
+      transform: scale(1.1);
+      border-color: var(--btn-hover-bg);
+    }
+
+    /* Imagem de perfil */
+    .perfil-img {
+      width: 180px;
+      border-radius: 50%;
+      border: 6px solid var(--primary-color);
+      margin-bottom: 25px;
+      box-shadow: 0 0 15px var(--primary-color);
+      transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .perfil-img:hover {
+      transform: rotate(5deg) scale(1.1);
+      box-shadow: 0 0 25px var(--primary-color);
+    }
+
+    /* Títulos */
+    .section-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin-bottom: 35px;
+      color: var(--primary-color);
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+      letter-spacing: 1.5px;
+      transition: color 0.4s ease;
+    }
+
+    /* Badges */
+    .badge {
+      font-size: 1.1rem;
+      padding: 12px 20px;
+      border-radius: 30px;
+      background: var(--badge-bg);
+      color: var(--badge-color);
+      font-weight: 700;
+      box-shadow: 0 0 8px var(--primary-color);
+      transition: all 0.3s ease;
+      cursor: default;
+      user-select: none;
+    }
+
+    .badge:hover {
+      background: var(--primary-color);
+      color: var(--btn-hover-text);
+      box-shadow: 0 0 15px var(--primary-color);
+      transform: scale(1.15);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      border: none;
+      box-shadow: 0 8px 20px var(--card-shadow);
+      transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) rotate(-1deg);
+      box-shadow: 0 15px 30px var(--card-shadow);
+    }
+
+    .card-title {
+      color: var(--primary-color);
+      font-weight: 700;
+      font-size: 1.3rem;
+      transition: color 0.4s ease;
+    }
+
+    .card-text {
+      color: var(--text-color);
+      font-size: 1rem;
+      margin-bottom: 15px;
+      transition: color 0.4s ease;
+    }
+
+    .btn-outline-primary {
+      border-color: var(--btn-border);
+      color: var(--btn-text);
+      font-weight: 700;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline-primary:hover {
+      background-color: var(--btn-hover-bg);
+      color: var(--btn-hover-text);
+      box-shadow: 0 0 12px var(--btn-hover-bg);
+    }
+
+    /* Galeria */
+    .gallery-img {
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(255,111,97,0.5);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      cursor: pointer;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .gallery-img:hover {
+      transform: scale(1.1) rotate(2deg);
+      box-shadow: 0 10px 25px rgba(255,111,97,0.8);
+    }
+
+    /* Descrição da imagem */
+    .gallery-desc {
+      color: var(--text-color);
+      font-style: italic;
+      margin-top: 0.5rem;
+    }
+
+    /* Contatos */
+    #contatos a {
+      color: var(--primary-color);
+      font-weight: 700;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    #contatos a:hover {
+      color: var(--btn-hover-bg);
+      text-decoration: underline;
+    }
+
+    /* Rodapé */
+    footer {
+      font-size: 14px;
+      color: var(--footer-text);
+      padding: 25px 0;
+      background-color: var(--footer-bg);
+      border-top: 2px solid var(--primary-color);
+      text-shadow: 0 0 3px rgba(0,0,0,0.1);
+      transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+    }
+
+    /* Modal */
+    .modal-content {
+      background-color: var(--card-bg);
+      color: var(--text-color);
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    .modal-header .modal-title {
+      color: var(--primary-color);
+      transition: color 0.4s ease;
+    }
+
+    .btn-secondary {
+      background: var(--secondary-color);
+      border: none;
+      color: var(--text-color);
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary-color);
+      border: none;
+      color: var(--btn-hover-text);
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    /* Botão fechar modal branco */
+    .btn-close {
+      filter: invert(0);
+      transition: filter 0.4s ease;
+    }
+    body.alto-contraste .btn-close {
+      filter: invert(1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra Superior -->
+  <div class="barra-topo">
+    <button class="btn" onclick="scrollToSection('galeria')">
+      <i class="bi bi-images"></i> Galeria
+    </button>
+    <button class="btn" onclick="scrollToSection('contatos')">
+      <i class="bi bi-envelope"></i> Contatos
+    </button>
+    <button class="btn" onclick="aumentarFonte()">
+      <i class="bi bi-plus-circle"></i> A+
+    </button>
+    <button class="btn" onclick="diminuirFonte()">
+      <i class="bi bi-dash-circle"></i> A-
+    </button>
+    <button class="btn" onclick="alternarContraste()">
+      <i class="bi bi-circle-half"></i>
+    </button>
+  </div>
+
+  <!-- Apresentação -->
+  <section class="text-center p-5">
+    <img src="img/funny cat.jpeg" alt="Foto de perfil de João Felipe: jovem de 16 anos, cabelos curtos, sorrindo." class="perfil-img" />
+    <h6 class="text-muted">Olá, meu nome é João Felipe</h6>
+    <h1 class="fw-bold">Sou estudante</h1>
+    <p style="max-width: 600px; margin: 0 auto;">
+      Estudo na escola Amira, tenho 16 anos e estou no 2º ano do ensino médio.
+      Estou aprendendo a programar e desenvolvendo meu portfólio.
+    </p>
+  </section>
+
+  <!-- Habilidades -->
+  <section class="text-center mb-5">
+    <h5 class="section-title">Minhas habilidades</h5>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+      <span class="badge">Jogar Vôlei</span>
+      <span class="badge">Prestativo</span>
+      <span class="badge">Atencioso</span>
+    </div>
+  </section>
+
+  <!-- Projetos -->
+  <section class="container mb-5">
+    <h3 class="section-title">Meus projetos</h3>
+    <div class="row g-4">
+      <!-- Projeto 1 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm p-4">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">App de Treinos de Vôlei</h5>
+            <p class="card-text flex-grow-1">Desenvolvi um aplicativo simples para organizar treinos de vôlei, com cronogramas e dicas para melhorar o desempenho.</p>
+            <a href="#" class="btn btn-outline-primary mt-auto" onclick="abrirModal('volei')">Ver projeto</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Projeto 2 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm p-4">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Site de Voluntariado</h5>
+            <p class="card-text flex-grow-1">Criei um site para conectar pessoas prestativas com oportunidades de voluntariado na comunidade local.</p>
+            <a href="#" class="btn btn-outline-primary mt-auto" onclick="abrirModal('voluntariado')">Ver projeto</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeria -->
+  <section id="galeria" class="container mb-5 text-center">
+    <h3 class="section-title">Galeria</h3>
+    <div class="row g-3">
+      <div class="col-md-4 d-flex flex-column align-items-center">
+        <img src="img/volei.jpeg" class="img-fluid gallery-img shadow-sm" alt="Imagem de jogo de vôlei" />
+        <p class="gallery-desc">Treino intenso de vôlei na quadra</p>
+      </div>
+      <div class="col-md-4 d-flex flex-column align-items-center">
+        <img src="img/voluntario.jpeg" class="img-fluid gallery-img shadow-sm" alt="Imagem de voluntariado" />
+        <p class="gallery-desc">Momentos de voluntariado e ajuda comunitária.</p>
+      </div>
+      <div class="col-md-4 d-flex flex-column align-items-center">
+        <img src="img/atencioso.jpeg" class="img-fluid gallery-img shadow-sm" alt="Imagem representando atenção e cuidado" />
+        <p class="gallery-desc">Atitude prestativa e atenção aos detalhes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contatos -->
+  <section id="contatos" class="container mb-5 text-center">
+    <h3 class="section-title">Contatos</h3>
+    <p><i class="bi bi-envelope-fill"></i> Email: 
+      <a href="mailto:joaofelipe@email.com">joaofelipe@email.com</a>
+    </p>
+    <p><i class="bi bi-github"></i> GitHub: 
+      <a href="https://github.com/joaofelipe" target="_blank" rel="noopener">github.com/joaofelipe</a>
+    </p>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal fade" id="modalInfo" tabindex="-1" aria-labelledby="modalInfoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalInfoLabel">Informação</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body" id="modalTexto"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+          <a id="btnIrProjeto" href="#" class="btn btn-primary" target="_blank" rel="noopener">Ir para o projeto</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rodapé -->
+  <footer class="text-center">
+    <p>© 2024 João Felipe - Desenvolvido por João Felipe</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Controle do modal
+    function abrirModal(tipo) {
+      let texto = '';
+      let link = '#';
+
+      if (tipo === 'volei') {
+        texto = `<strong>Sobre este projeto:</strong><br>
+        Um aplicativo simples para organizar treinos de vôlei, com cronogramas, exercícios e dicas para melhorar habilidades na quadra.`;
+        link = "https://github.com/joaofelipe/app-treinos-volei";
+      } else if (tipo === 'voluntariado') {
+        texto = `<strong>Sobre este projeto:</strong><br>
+        Site criado para conectar pessoas prestativas com oportunidades de voluntariado, facilitando o engajamento na comunidade.`;
+        link = "https://github.com/joaofelipe/site-voluntariado";
+      }
+
+      document.getElementById('modalTexto').innerHTML = texto;
+      document.getElementById('btnIrProjeto').href = link;
+
+      let modal = new bootstrap.Modal(document.getElementById('modalInfo'));
+      modal.show();
+    }
+
+    // Acessibilidade: controle de fontes
+    let tamanhoFonte = 100;
+    function aumentarFonte() {
+      tamanhoFonte += 10;
+      document.body.style.fontSize = tamanhoFonte + "%";
+    }
+    function diminuirFonte() {
+      if (tamanhoFonte > 50) {
+        tamanhoFonte -= 10;
+        document.body.style.fontSize = tamanhoFonte + "%";
+      }
+    }
+
+    // Acessibilidade: alto contraste
+    function alternarContraste() {
+      document.body.classList.toggle("alto-contraste");
+    }
+
+    // Rolagem suave para seções
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
